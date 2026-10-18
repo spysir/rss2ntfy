@@ -129,11 +129,11 @@ class FeedEngine:
         if f_conf.get('icon'): headers["Icon"] = f_conf['icon']
         if image_url: headers["Attach"] = image_url
 
-        # ===== support actions =====
+        # ===== support ntfy-actions =====
         if f_conf.get('actions'):
-        # replace {link} and {title} 
-        actions = f_conf['actions'].replace('{link}', link).replace('{title}', title)
-        headers["Actions"] = actions
+            actions = f_conf['actions'].replace('{link}', link).replace('{title}', title)
+            headers["Actions"] = actions        
+        
 
         message = f"**Source:** {f_conf['name']}\n\n{short_desc}\n\n[Read on Website]({link})"
 
