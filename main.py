@@ -24,7 +24,7 @@ DEFAULT_PRIORITY = "3"
 USER_AGENT = os.getenv("USER_AGENT",
                        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
 
-# max_message_chars=300
+# ===== max_message_chars=300 =====
 MAX_MESSAGE_CHARS = int(os.getenv("MAX_MESSAGE_CHARS", "300"))
 
 # Logging Setup
@@ -128,6 +128,12 @@ class FeedEngine:
         if delay_str: headers["Delay"] = delay_str
         if f_conf.get('icon'): headers["Icon"] = f_conf['icon']
         if image_url: headers["Attach"] = image_url
+
+        # ===== support actions =====
+        if f_conf.get('actions'):
+        # replace {link} and {title} 
+        actions = f_conf['actions'].replace('{link}', link).replace('{title}', title)
+        headers["Actions"] = actions
 
         message = f"**Source:** {f_conf['name']}\n\n{short_desc}\n\n[Read on Website]({link})"
 
