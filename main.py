@@ -27,6 +27,7 @@ USER_AGENT = os.getenv("USER_AGENT",
 # ===== max_message_chars=300 =====
 MAX_MESSAGE_CHARS = int(os.getenv("MAX_MESSAGE_CHARS", "300"))
 
+
 # Logging Setup
 class TZFormatter(logging.Formatter):
     def formatTime(self, record, datefmt=None):
@@ -116,13 +117,15 @@ class FeedEngine:
 
         short_desc, image_url = self.clean_html_content(content, entry)
 
+        tags = f_conf.get('tags', "newspaper")
+        
         headers = {
             "Authorization": f"Bearer {NTFY_TOKEN}",
             "User-Agent": USER_AGENT,
             "Title": title.encode('utf-8'),
             "Click": link,
             "Markdown": "yes",
-            "Tags": "newspaper",
+            "Tags": "tags",
             "Priority": str(priority)
         }
         if delay_str: headers["Delay"] = delay_str
