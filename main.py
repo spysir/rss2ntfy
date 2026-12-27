@@ -125,7 +125,7 @@ class FeedEngine:
             "Title": title.encode('utf-8'),
             "Click": link,
             "Markdown": "yes",
-            "Tags": "tags",
+            "Tags": tags,
             "Priority": str(priority)
         }
         if delay_str: headers["Delay"] = delay_str
